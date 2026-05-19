@@ -1,25 +1,32 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react';
+// import TimerOne from './Components/TimerOne';
+import ComponentA from './Components/ComponentA';
+import ErrorBoundary from './ErrorBoundary';
+class  App extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      timerOn: false,
+    };
+  }
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+  handleMount = () => {
+    this.setState((prevState) => (  
+      { timerOn: !prevState.timerOn }
+    ));
+  }
+
+  render() {
+    return (
+      <>
+       {/* <TimerOne timerOn={this.state.timerOn} />
+        <button onClick={this.handleMount}>{this.state.timerOn ? "STOP" : "START"}</button> */}
+         <ErrorBoundary>
+         <ComponentA />
+         </ErrorBoundary>
+      </>
+    );
+  }
 }
 
 export default App;
